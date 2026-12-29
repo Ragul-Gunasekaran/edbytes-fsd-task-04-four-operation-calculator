@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four-Operation Calculator</title>
+  <meta name="description" content="A clean, responsive four-operation calculator built with HTML, CSS, and JavaScript for EdBytes TASK-FSD-04.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f2942' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='3' width='16' height='18' rx='2.5' fill='%23ffffff'/%3E%3Cline x1='8' y1='8' x2='16' y2='8'/%3E%3Cline x1='8' y1='13' x2='11' y2='13'/%3E%3Cline x1='13' y1='13' x2='16' y2='13'/%3E%3Cline x1='8' y1='17' x2='11' y2='17'/%3E%3Cline x1='13' y1='17' x2='16' y2='17'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <main class="calc-app" aria-labelledby="calc-title">
+      <header class="app-header">
+        <p class="eyebrow">EdBytes FSD-04</p>
+        <h1 id="calc-title">Four-Operation Calculator</h1>
+        <p class="subtitle">Enter two numbers and choose an operation to calculate the result.</p>
+      </header>
+
+      <section class="calc-body" aria-label="Calculator inputs and operations">
+        <div class="inputs-grid">
+          <div class="field-group">
+            <label for="a" class="field-label">Number 1</label>
+            <input
+              id="a"
+              type="number"
+              step="any"
+              inputmode="decimal"
+              placeholder="e.g., 20"
+              autocomplete="off"
+              aria-describedby="result"
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="b" class="field-label">Number 2</label>
+            <input
+              id="b"
+              type="number"
+              step="any"
+              inputmode="decimal"
+              placeholder="e.g., 10"
+              autocomplete="off"
+              aria-describedby="result"
+            >
+          </div>
+        </div>
+
+        <div class="operations-section">
+          <p class="operations-label" id="ops-label">Choose an operation</p>
+          <div id="operations" class="operations-grid" role="group" aria-labelledby="ops-label">
+            <button type="button" class="op-btn" data-op="+" aria-pressed="false">
+              <span class="op-symbol" aria-hidden="true">+</span>
+              <span class="op-name">Addition</span>
+            </button>
+            <button type="button" class="op-btn" data-op="-" aria-pressed="false">
+              <span class="op-symbol" aria-hidden="true">&minus;</span>
+              <span class="op-name">Subtraction</span>
+            </button>
+            <button type="button" class="op-btn" data-op="*" aria-pressed="false">
+              <span class="op-symbol" aria-hidden="true">&times;</span>
+              <span class="op-name">Multiplication</span>
+            </button>
+            <button type="button" class="op-btn" data-op="/" aria-pressed="false">
+              <span class="op-symbol" aria-hidden="true">&divide;</span>
+              <span class="op-name">Division</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="result-box" class="result-box" aria-live="polite">
+          <p id="expression" class="expression">Result</p>
+          <p id="result" class="result-value" role="status">Enter both numbers and select an operation.</p>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="clear" class="btn-secondary">Clear</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Supports integers, decimals, and negative numbers. Division by zero is safely prevented.</p>
+    </footer>
+  </div>
+</body>
+</html>
